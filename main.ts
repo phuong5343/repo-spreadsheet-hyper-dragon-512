@@ -40,8 +40,8 @@ const h=(w,a)=>(f=>f?f(a):W)(F[w]);
 const H={err:c=>c[1]<'V'?W:V,g,p,y,r,h};
 const co=s=>s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:s!==''&&+s==s?+s:s;
 const fm=v=>e(v)?v.e:v===true?'TRUE':v===false?'FALSE':typeof v==='string'?'"'+v+'"':v===null?'0':''+v;
-function rn(t){const at=new Map(),fs=[];for(const l of t.trim().split('\n')){const p=l.split('\t'),o=[p[0],p[0].charCodeAt(0)-64,+p[0].slice(1),p[1],p[1][0]==='='];if(o[4]){T=tk(o[3].slice(1));Y=0;Z=[];const cd=ex(1);o[5]=cd[0];o[6]=Z;fs.push(o);}else o[7]=co(o[3]);at.set(o[2]*32+o[1],o);}
-const get=(c,r)=>{const o=at.get(r*32+c);if(!o)return null;if(o[4]&&!o[8]){o[8]=1;const v=eval(o[5]);o[7]=v;}return o[7];};
+function rn(t){const at=new Map(),fs=[];for(const l of t.trim().split('\n')){const p=l.split('\t'),o=[p[0],p[0].charCodeAt(0)-64,+p[0].slice(1),p[1],p[1][0]==='='];if(o[4]){T=tk(o[3].slice(1));Y=0;Z=[];const[cx]=ex(1);o[5]=cx;o[6]=Z;fs.push(o);}else o[7]=co(o[3]);at.set(o[2]*32+o[1],o);}
+const get=(c,r)=>{const o=at.get(r*32+c);if(!o)return null;if(o[4]&&!o[8]){o[8]=1;o[7]=eval(o[5]);}return o[7];};
 const cy=f=>{const s=new Set([f]),q=[f];while(q.length){const x=q.pop();for(const y of x[6])for(const o of fs)if(o[1]>=y[0]&&o[1]<=y[2]&&o[2]>=y[1]&&o[2]<=y[3]){if(o===f)return 1;if(!s.has(o))s.add(o),q.push(o);}}return 0;};
 for(const f of fs)if(cy(f))f[7]=C,f[8]=1;
 return fs.map(x=>`${x[0]}\t${fm(get(x[1],x[2]))}\n`).join('');}
